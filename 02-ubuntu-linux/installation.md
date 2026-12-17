@@ -97,4 +97,38 @@ Ubuntu Server installation is complete. Network interface, DHCP address assignme
 - The OpenSSH server was already installed. The ssh service is active and enabled at boot, listening on TCP port 22.
 - The QEMU Guest Agent is installed and active. Its systemd unit is static, so it is started by the system rather than enabled directly.
 - The baseline snapshot is named ubuntu-ssh-qemu-agent-baseline.
-- From the Mac, connect with ssh labadmin@UBUNTU_LAN_IP using Ubuntu's current DHCP address.
+- From the Mac, connect to the VM using its current DHCP address:
+
+```bash
+ssh labadmin@UBUNTU_LAN_IP
+```
+
+
+## 10. Baseline System Administration
+
+Successfully connected to Ubuntu Server from macOS over SSH. In that remote session, completed the initial package maintenance and system verification. These checks document the verified baseline; they do not include the VM's private address.
+
+Refresh APT package metadata and apply available package updates:
+
+```bash
+sudo apt update
+sudo apt upgrade
+```
+
+The following commands were used to verify system identity, session account, uptime, and mounted filesystem capacity:
+
+```bash
+hostname
+whoami
+uptime
+df -h
+```
+
+Service state was verified with systemd:
+
+```bash
+systemctl status ssh
+systemctl status qemu-guest-agent
+```
+
+The `status` command shows the current service state and recent journal output. Press `q` to leave its pager. See [Linux Administration Basics](linux-administration-basics.md) for explanations and repeatable checks.
