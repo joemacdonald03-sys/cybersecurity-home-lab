@@ -26,4 +26,9 @@ This section documents the deployment and administration of Ubuntu Server within
 
 ## Documentation
 
-Detailed installation procedures, commands, configurations, and troubleshooting notes will be added as the project progresses. 
+- [Installation and infrastructure record](installation.md) — Ubuntu deployment, network verification, SSH, QEMU Guest Agent, baseline checks, and the Proxmox snapshot.
+- [Linux administration basics](linux-administration-basics.md) — APT, system checks, disk space, SSH, systemd services, and next learning objectives.
+
+## Current Milestone
+
+Ubuntu Server is running as a Proxmox virtual machine. The SSH service is active and enabled at boot, a remote SSH login from macOS was completed, package updates and baseline system checks were completed, and the QEMU Guest Agent and Proxmox baseline snapshot were verified. Linux filesystem and administration topics remain in progress.
