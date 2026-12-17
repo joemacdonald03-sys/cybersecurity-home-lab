@@ -1,3 +1,4 @@
+
 # Ubuntu Server Installation
 
 ## 1. Project Overview
@@ -96,36 +97,4 @@ Ubuntu Server installation is complete. Network interface, DHCP address assignme
 - The OpenSSH server was already installed. The ssh service is active and enabled at boot, listening on TCP port 22.
 - The QEMU Guest Agent is installed and active. Its systemd unit is static, so it is started by the system rather than enabled directly.
 - The baseline snapshot is named ubuntu-ssh-qemu-agent-baseline.
-- From the Mac, connect with ssh labadmin@UBUNTU_LAN_IP using Ubuntu's current DHCP address.
-# Ubuntu Server Installation
-
-## 1. Project Overview
-
-This project documents the installation of Ubuntu Server 24.04 LTS as a virtual machine within a Proxmox VE environment.
-
-The purpose of this deployment is to establish a Linux server for learning system administration, networking, remote access, application deployment, and cybersecurity fundamentals.
-
-## 2. Infrastructure Configuration
-
-| Component | Configuration |
-|---|---|
-| Hypervisor | Proxmox VE |
-| Operating System | Ubuntu Server 24.04 LTS |
-| Virtual CPU | 2 cores |
-| Memory | 4 GB RAM |
-| Virtual Disk | 40 GB |
-| Network Adapter | VirtIO |
-| Network Bridge | vmbr0 |
-| Storage | Proxmox local-lvm |
-
-## 3. Installation Process
-
-### Step 1 - Download Ubuntu Server
-
-Downloaded the Ubuntu Server 24.04 LTS ISO from the official Ubuntu website.
-
-### Step 2 - Upload ISO to Proxmox
-
-Uploaded the installation ISO to the Proxmox local storage repository.
-
-### Step 3 - Create Virtual Machine
+- From the Mac, connect with ssh labadmin@UBUNTU_LAN_IP using Ubuntu's current DHCP address.
