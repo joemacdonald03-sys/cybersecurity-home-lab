@@ -26,4 +26,4 @@ This section documents the deployment and administration of Ubuntu Server within
 
 ## Documentation
 
-Detailed installation procedures, commands, configurations, and troubleshooting notes will be added as the project progresses.
+Detailed installation procedures, commands, configurations, and troubleshooting notes will be added as the project progresses. 
