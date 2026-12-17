@@ -48,17 +48,24 @@ Booted the virtual machine using the Ubuntu Server ISO and completed the operati
 
 The virtual machine uses the VirtIO network adapter connected through the Proxmox vmbr0 bridge.
 
-The intended configuration allows Ubuntu to communicate with the home network through the Proxmox host's physical Ethernet connection.
+- Hostname: `ubuntu-server`
+- Interface: `ens18` (alternative name: `enp0s18`)
+- IPv4: DHCP-assigned private LAN address. The specific address is omitted from this public repository.
+- Default route: through the home gateway. Its address is omitted from this public repository.
 
 ## 5. Verification
 
-The following checks will be completed:
+Completed:
 
-- Confirm successful Ubuntu boot.
-- Verify IP address assignment.
-- Verify internet connectivity.
-- Configure SSH remote access.
-- Install the QEMU Guest Agent.
+- [x] Ubuntu booted and a login shell was accessed.
+- [x] Network interface and DHCP address assignment verified.
+- [x] Default route through the home gateway verified.
+
+Still to complete:
+
+- [ ] Verify internet connectivity.
+- [ ] Configure SSH remote access.
+- [ ] Install and verify the QEMU Guest Agent.
 
 ## 6. Lessons Learned
 
@@ -80,4 +87,4 @@ This deployment introduced several infrastructure concepts:
 
 ## 8. Project Status
 
-Ubuntu Server installation completed. Initial system configuration and verification are ongoing.
+Ubuntu Server installation is complete. Network interface, DHCP address assignment, and default route have been verified. Operating system updates, internet connectivity, SSH remote access, and QEMU Guest Agent verification remain in progress.
