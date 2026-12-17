@@ -20,9 +20,9 @@ The environment is being developed using the following technologies:
 
 | Phase | Area | Status |
 |---|---|---|
-| 1 | Proxmox Installation | In Progress |
-| 2 | Ubuntu Server Deployment | In Progress |
-| 3 | Linux Administration | Planned |
+| 1 | Proxmox Installation | Complete |
+| 2 | Ubuntu Server Deployment | Complete |
+| 3 | Linux Administration | In Progress |
 | 4 | Network Infrastructure | Planned |
 | 5 | Docker and Containers | Planned |
 | 6 | Windows Server and Active Directory | Planned |
@@ -49,6 +49,14 @@ Each project phase will contain technical documentation covering:
 - Tools and technologies
 - Troubleshooting
 - Results and lessons learned
+
+### Ubuntu Server
+
+Ubuntu Server is deployed on Proxmox. SSH remote administration from macOS, package updates, baseline system checks, the QEMU Guest Agent, and a Proxmox baseline snapshot have been documented. Linux administration learning is continuing.
+
+- [Ubuntu Server documentation](02-ubuntu-linux/README.md)
+- [Installation and infrastructure record](02-ubuntu-linux/installation.md)
+- [Linux administration basics](02-ubuntu-linux/linux-administration-basics.md)
 
 ## Disclaimer
 
