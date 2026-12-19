@@ -35,6 +35,12 @@ These findings come from pom.xml, NoteController.java, schema.sql and compose.ya
 
 See [the lab field guide](Lab-operations.md) for the VM baseline, network troubleshooting and a repeatable API check.
 
+## Which copy am I looking at?
+
+I found NotesApplication in two places, so I compared the HomeLab mirror with the Windows project my launcher reads. Nine files matched byte for byte, including both Java files, the database schema and the smoke test. The test source folder was empty.
+
+So what does `Test-NotesLab.cmd` actually check? It looks for a healthy database, checks that the app is listening on loopback at port 8080, then expects HTTP 200 from `GET /notes`. It won’t start the stack or create a note. I reviewed the script over SSH. The results below are from an earlier run.
+
 ## What I actually checked in WSL
 
 I edit the project on Windows. The development launcher stages the original Windows source, Maven descriptor and Docker build files in a dedicated Linux environment. It leaves the original environment file behind. The development stack uses its own Compose configuration and PostgreSQL database. In this run the application listened on loopback and the database had no published host port. The earlier LAN binding describes a different configuration.
