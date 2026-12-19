@@ -1,5 +1,17 @@
 # Cybersecurity Home Lab
 
+## Laboratorium field guides
+
+| Guide | What it covers |
+| --- | --- |
+| [Lab operations](Lab-operations.md) | System boundaries, troubleshooting history and a repeatable application check |
+| [Virtualization and Linux](Virtualization.md) | Guest health, permissions, packages, snapshots and recovery |
+| [Network operations](Networking.md) | Logical topology, addressing, Windows and Linux diagnostics |
+| [Notes API and Docker](Laboratorium.md) | Spring Boot, PostgreSQL, Postman and corrections to the study recording |
+| [Monitoring and triage](Monitoring.md) | HTTP case study, log correlation and SOC exercises |
+
+The guides distinguish historical observations, source review and proposed tests. Device inventories, raw logs, recordings and environment-specific configuration stay outside this repository.
+
 ## Project Overview
 
 This repository documents the development of a hands-on cybersecurity home lab designed to explore virtualization, Linux administration, networking, system administration, and security monitoring.
@@ -23,11 +35,11 @@ The environment is being developed using the following technologies:
 | 1 | Proxmox Installation | Complete |
 | 2 | Ubuntu Server Deployment | Complete |
 | 3 | Linux Administration | In Progress |
-| 4 | Network Infrastructure | Planned |
-| 5 | Docker and Containers | Planned |
+| 4 | Network Infrastructure | In progress — routing and connectivity documented |
+| 5 | Docker and Containers | In progress — Windows project reviewed, Ubuntu deployment pending |
 | 6 | Windows Server and Active Directory | Planned |
 | 7 | Security Monitoring and SIEM | Planned |
-| 8 | Security Investigations | Planned |
+| 8 | Security Investigations | Practice cases documented |
 
 ## Learning Objectives
 
