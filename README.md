@@ -6,6 +6,7 @@
 | --- | --- |
 | [Lab operations](Lab-operations.md) | System boundaries, troubleshooting history and a repeatable application check |
 | [Virtualization and Linux](Virtualization.md) | Guest health, permissions, packages, snapshots and recovery |
+| [SSH and SFTP](SSH-and-SFTP.md) | Connect from either computer and verify Markdown delivery |
 | [Network operations](Networking.md) | Logical topology, addressing, Windows and Linux diagnostics |
 | [Notes API and Docker](Laboratorium.md) | Spring Boot, PostgreSQL, Postman and corrections to the study recording |
 | [Monitoring and triage](Monitoring.md) | HTTP case study, log correlation and SOC exercises |
