@@ -1,0 +1,11 @@
+target/
+.env
+.env.*
+*.log
+*.pem
+*.key
+*.p12
+*.jks
+.idea/
+nbproject/private/
+.DS_Store

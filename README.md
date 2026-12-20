@@ -8,6 +8,10 @@ That’s why I started writing this stuff down. I have Ubuntu Server on Proxmox,
 
 I’m using a little notes app to follow one request all the way through the lab. I send `GET /notes`, Spring Boot asks PostgreSQL for the notes, and I get a response back. Cool. Now if I close everything out and bring it back up, is my note still there? That’s the next thing I want to check.
 
+## Build NotesApplication
+
+The [Java 21 project](NotesApplication/README.md) is included in the [root Maven build](pom.xml). Run `mvn -B clean verify` from the repository root to test and package the app without starting PostgreSQL. The Windows project remains the development source. This repository contains a reviewed snapshot.
+
 ## Where I keep my notes
 
 | What I’m trying to figure out | Where I wrote it down |

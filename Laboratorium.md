@@ -4,6 +4,10 @@
 
 I’m calling it a notes app, so you’d figure I could type out a whole note. I went back through the Java code and the database table after recording Episode One. Right now I can give it a title. That’s it. PostgreSQL gives it an ID.
 
+## What I can test before starting Docker
+
+The [repository build](NotesApplication/README.md) now includes [three controller tests](NotesApplication/src/test/java/com/mycompany/notesapplication/NoteControllerTest.java). They use a JDBC substitute to check validation, parameter binding and missing records. The earlier source reviews and skipped tests below describe the original Windows project. The WSL launcher still reads that project separately.
+
 ## How I’d check one note
 
 In a disposable database, I’d send `POST /notes` with this JSON.
