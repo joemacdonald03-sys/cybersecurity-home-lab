@@ -1,29 +1,41 @@
-# My cybersecurity home lab
+# Cybersecurity home lab
 
-So I’m on my Mac, I SSH into Windows, and now I’m running Docker in Linux. Where’s my app actually running?
+I use this lab to practice IT support and security monitoring. When a page fails to load, I work backward from the browser to the tunnel, the container and the server log. My goal is to show which check narrowed down the problem and what I still need to verify.
 
-That’s why I started writing this stuff down. I have Ubuntu Server on Proxmox, and I also have Linux running through WSL on my Windows machine. Right now, NotesApplication runs in WSL. I still have to get it running on the Ubuntu VM.
+## What I built
 
-## What I’m working on
+```text
+Mac
+├── SSH tunnel → Ubuntu Server on Proxmox → Docker → NGINX
+└── SSH → Windows host → SSH → Ubuntu Server on Hyper-V
+```
 
-I’m using a little notes app to follow one request all the way through the lab. I send `GET /notes`, Spring Boot asks PostgreSQL for the notes, and I get a response back. Cool. Now if I close everything out and bring it back up, is my note still there? That’s the next thing I want to check.
+The Proxmox guest serves the test site. The Hyper-V guest is where I plan to run Wazuh. The last confirmed connection to that guest used the Hyper-V Default Switch through the Windows host.
 
-## Build NotesApplication
+## Troubleshooting notes
 
-The [Java 21 project](NotesApplication/README.md) is included in the [root Maven build](pom.xml). Run `mvn -B clean verify` from the repository root to test and package the app without starting PostgreSQL. The Windows project remains the development source. This repository contains a reviewed snapshot.
-
-## Where I keep my notes
-
-| What I’m trying to figure out | Where I wrote it down |
+| Question | What I found |
 | --- | --- |
-| What happens when I save a note? | [NotesApplication and Docker](Laboratorium.md) |
-| Which machine am I actually on? | [Lab setup and troubleshooting](Lab-operations.md) |
-| How do I get in and move files both ways? | [SSH and SFTP](SSH-and-SFTP.md) |
-| Can these machines talk to each other? | [Networking](Networking.md) |
-| What do I check before changing the VM? | [Linux and snapshots](Virtualization.md) |
-| I got a 404. What do the logs tell me? | [Monitoring and triage](Monitoring.md) |
+| [Did the request reach the web server?](Monitoring.md) | I requested a page and a missing resource through the tunnel. Both appeared in the NGINX access log. |
+| [Where did the connection fail?](Networking.md) | Testing from a second client helped isolate a management access problem. I also documented how to check each end of a tunnel. |
+| [Did the file arrive intact?](Networking.md#documentation-transfer-over-sftp) | File hashes matched in both directions. A separate import check caught a valid note held for review. |
+| [Is the monitoring VM ready?](Virtualization.md#monitoring-guest-readiness) | I installed and updated Ubuntu, connected over SSH and recorded a checkpoint. I still need to verify networking after a switch change. |
 
-## Project Roadmap
+## What I’m working on next
+
+I want to follow [one SSH login from the guest journal to Wazuh](Monitoring.md#planned-wazuh-exercise--trace-one-ssh-login). First I need to confirm the network path, install and verify Wazuh and enroll one endpoint. I’ll check event delivery and alert generation separately.
+
+## Field guides
+
+- [Ubuntu installation and baseline](02-ubuntu-linux/README.md) · [Linux administration](02-ubuntu-linux/linux-administration-basics.md)
+- [Startup and Docker checks](Lab-operations.md) · [SSH and SFTP](SSH-and-SFTP.md)
+- [LabWatch and remote access troubleshooting](Remote-support.md) · [Virtual machines and recovery](Virtualization.md)
+
+## Side project · NotesApplication
+
+I built a small [Java 21 notes API](NotesApplication/README.md) to practice Spring Boot and PostgreSQL in Docker on WSL. [Follow a request through the application](Laboratorium.md) or run `mvn -B clean verify` from the repository root to test the snapshot. The web and monitoring labs run independently of this app.
+
+## Lab roadmap
 
 | Phase | Area | Status |
 |---|---|---|
@@ -31,17 +43,9 @@ The [Java 21 project](NotesApplication/README.md) is included in the [root Maven
 | 2 | Ubuntu Server Deployment | Complete |
 | 3 | Linux Administration | In Progress |
 | 4 | Network Infrastructure | In progress — routing and connectivity documented |
-| 5 | Docker and Containers | In progress — WSL smoke test passed, Ubuntu VM deployment pending |
+| 5 | Docker and Containers | NGINX tested on Ubuntu, Notes API tested in WSL |
 | 6 | Windows Server and Active Directory | Planned |
-| 7 | Security Monitoring and SIEM | Planned |
+| 7 | Security Monitoring and SIEM | Ubuntu guest verified, Wazuh and ingestion pending |
 | 8 | Security Investigations | Practice cases documented |
 
-## My Ubuntu setup
-
-I can SSH into the VM from my Mac. I documented the updates, the QEMU Guest Agent and the baseline snapshot so I have a starting point to go back to.
-
-- [Ubuntu Server documentation](02-ubuntu-linux/README.md)
-- [Installation and infrastructure record](02-ubuntu-linux/installation.md)
-- [Linux administration basics](02-ubuntu-linux/linux-administration-basics.md)
-
-I’m also considering a Raspberry Pi for network services. Everything here is for practice on systems I’m authorized to use. I keep the device inventory and raw logs private.
+I keep device inventories, credentials and raw logs out of these guides.
